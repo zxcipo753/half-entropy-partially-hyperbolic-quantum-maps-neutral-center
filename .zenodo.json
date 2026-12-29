@@ -1,0 +1,27 @@
+{
+  "title": "Half entropy for partially hyperbolic quantum maps with neutral center",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>We prove that every quantum limit of a partially hyperbolic symplectomorphism with uniformly neutral center has metric entropy at least half its mean logarithmic unstable Jacobian. We work with smooth unitary Berezin–Toeplitz graph quantizations on compact Kähler manifolds and allow quasimodes of residual o(1/log N). The center derivative may grow subexponentially in both time directions, and the unstable rates may differ. We compose a fixed iterate before estimating its kernel in modulus. A change of variables using opposite time directions on complementary subspaces bounds the loss per iterate, and complex interpolation converts the bound into entropy. We construct a quantizable nonlinear map of the four-torus with a shearing center which admits no C<sup>1</sup> product conjugacy to an Anosov map times a neutral map. For the linear cat map times a shear we characterize exactly which subdivisions preserve the exponential rate of the coherent kernel.</p>",
+  "keywords": [
+    "quantum limits",
+    "Kolmogorov–Sinai entropy",
+    "partial hyperbolicity",
+    "Berezin–Toeplitz quantization",
+    "neutral center",
+    "quasimodes"
+  ],
+  "language": "eng"
+}

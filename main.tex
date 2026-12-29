@@ -1,0 +1,839 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=6.24in,textheight=9.00in,centering,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,bookmarksnumbered,unicode]{hyperref}
+\hypersetup{pdftitle={Half entropy for partially hyperbolic quantum maps with neutral center},
+pdfauthor={Qian Peng and Peiwei Wu},
+pdfsubject={Semiclassical measures and metric entropy}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\op}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\sg}{\mathfrak h}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sym}{sym}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\title{\vspace{-1.65em}\Large\bfseries Half entropy for partially hyperbolic quantum maps\\[2pt]with neutral center}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\vspace{-1.1em}
+
+\begin{abstract}
+We prove that every quantum limit of a partially hyperbolic symplectomorphism with uniformly neutral center has metric entropy at least half its mean logarithmic unstable Jacobian. We work with smooth unitary Berezin--Toeplitz graph quantizations on compact K\"ahler manifolds and allow quasimodes of residual $o(1/\log N)$. The center derivative may grow subexponentially in both time directions, and the unstable rates may differ. We compose a fixed iterate before estimating its kernel in modulus. A change of variables using opposite time directions on complementary subspaces bounds the loss per iterate, and complex interpolation converts the bound into entropy. We construct a quantizable nonlinear map of the four-torus with a shearing center which admits no $C^1$ product conjugacy to an Anosov map times a neutral map. For the linear cat map times a shear we characterize exactly which subdivisions preserve the exponential rate of the coherent kernel.
+\end{abstract}
+
+\section{The entropy bound}\label{sec:statement}
+
+A shear stretches a small ball by a factor of order $n$ in $n$ iterates, although its Lyapunov exponents vanish. In a quantum map, estimating each propagation separately can charge for this stretching at every step. Even the modulus of the coherent kernel of the identity has mass greater than one. How can one recover the contribution of \emph{every} expanding direction to entropy without paying an exponential cost for the center?
+
+Let $(X,\omega,J)$ be a compact K\"ahler manifold of complex dimension $d$, with metric $g=\omega(\cdot,J\cdot)$ and volume $\dd V=\omega^d/d!$. Fix a smooth symplectomorphism $f$ and a continuous $Df$-invariant splitting
+\[
+ TX=E^u\oplus E^c\oplus E^s .
+\]
+We assume uniform hyperbolicity of the strong bundles and uniform two-sided neutrality of the center. More precisely, for some $C,\gamma>0$ and $n\ge1$,
+\begin{align}
+ \op{Df^{-n}|_{E^u}}_\infty+\op{Df^n|_{E^s}}_\infty
+   &\le Ce^{-\gamma n}, \label{eq:hyp}\\
+ \log\max\{1,\op{Df^n|_{E^c}}_\infty,\op{Df^{-n}|_{E^c}}_\infty\}
+   &=o(n) \qquad(n\to\infty). \label{eq:center}
+\end{align}
+The suprema run over $X$. Write $k=\dim_{\R}E^u>0$, $D=2d$, $\ell=D-k$ and
+\[
+ J_n(x)=\left|\det\left(Df_x^n:E^u_x\longrightarrow E^u_{f^nx}\right)\right|,
+ \qquad \varphi=\log J_1 .
+\]
+We use the induced Riemannian densities. Changing the density changes $\varphi$ by a continuous coboundary. All logarithms are natural.
+
+Fix a Hermitian holomorphic line bundle $L$ of Chern curvature $-\ii\omega$ and an auxiliary Hermitian holomorphic line bundle $E$, possibly trivial. Put
+\[
+ \HH_N=H^0(X,L^N\otimes E),\qquad
+ \Pi_N:L^2(X,L^N\otimes E,\dd V)\longrightarrow\HH_N,\qquad
+ Q_b=\Pi_N M_b|_{\HH_N},
+\]
+where $\Pi_N$ is orthogonal projection and $M_b$ is multiplication by $b$.
+Let $U_N$ be a unitary Fourier integral operator quantizing the graph of $f$ in the smooth Berezin--Toeplitz calculus with full classical symbol. Section~\ref{sec:kernel} specifies the kernel convention. Levels may run through any unbounded admissible subsequence. We take inner products linear in the first variable.
+
+\begin{theorem}[Half-Ruelle bound]\label{th:half}
+Let $v_N\in\HH_N$, $\op{v_N}=1$, and $|z_N|=1$. Suppose that
+\begin{equation}\label{eq:res}
+             \op{(U_N-z_N)v_N}=o(1/\log N).
+\end{equation}
+Every subsequential limit $\ip{Q_bv_N}{v_N}\to\int_X b\,\dd\mu$ for all $b\in C^\infty(X)$ is an $f$-invariant probability and satisfies
+\begin{equation}\label{eq:main}
+       h_\mu(f)\ \ge\ \frac12\int_X\log\left|\det(Df_x|_{E^u_x})\right|\,\dd\mu(x).
+\end{equation}
+\end{theorem}
+
+This includes every eigenvector sequence. The assertion applies to the whole measure, with no ergodicity assumption. We draw no conclusion about individual ergodic components. The proof allows a zero-dimensional center as well. A fixed finite auxiliary rank is also allowed with the matrix version of the graph expansion below.
+
+Indeed, \eqref{eq:center} bounds every central singular value between $e^{-o(n)}$ and $e^{o(n)}$. The strong rates have opposite signs by \eqref{eq:hyp}. The multiplicative ergodic theorem \cite{Ose} on $E^u$, or its top exterior power, therefore gives
+\begin{equation}\label{eq:pesin}
+ \int_X\varphi\,\dd\mu=\int_X\sum_{\lambda_i(x)>0}\lambda_i(x)\,\dd\mu(x)
+\end{equation}
+with multiplicities. To see the integral identity, use $\log J_n=\sum_{j=0}^{n-1}\varphi\circ f^j$ and bounded convergence after division by $n$. Thus \eqref{eq:main} gives half of the full upper bound in Ruelle's inequality \cite{Ru}.
+
+\begin{theorem}[Logarithmic averages]\label{th:window}
+For arbitrary unit vectors $v_N$, let $L_N$ be positive integers with $L_N/\log N\to K\in(0,\infty)$. Every limit $\nu$ of the functionals
+\[
+ b\longmapsto L_N^{-1}\sum_{i=0}^{L_N-1}
+             \ip{Q_b U_N^i v_N}{U_N^i v_N}
+\]
+is an invariant probability and satisfies
+\begin{equation}\label{eq:window}
+     h_\nu(f)\ge \tfrac12\int_X\varphi\,\dd\nu-\frac{k}{2K}.
+\end{equation}
+\end{theorem}
+
+\subsection{Relation to earlier entropy estimates}
+
+For Laplace eigenfunctions, Anantharaman and Nonnenmacher
+\cite[Theorem~1.2 and (1.5)]{AN} obtained the half bound in constant negative curvature and formulated the unstable Jacobian question. For the quantized Anosov torus diffeomorphisms in \cite[Theorem~7(ii)]{Non}, Nonnenmacher's lower bound is $\int\varphi\,\dd\mu-d\lambda_{\max}/2$, with $\lambda_{\max}$ the uniform maximal expansion rate in real dimension $2d$. For integral symplectic matrices without eigenvalue $1$, Rivi\`ere \cite[Theorem~1.1]{Riv} proved the bound
+$\sum_i(\lambda_i-\lambda_{\max}/2)_+$, where $\lambda_i$ are the logarithms of the eigenvalue moduli and $a_+=\max(a,0)$. If the two positive rates are $2a$ and $a$, this gives $a$ whereas half their sum is $3a/2$. The shear in our example falls outside this hypothesis because it has eigenvalue $1$.
+
+Ferrari-Dominguez \cite[Theorems~1.1--1.2 and Remark~1]{FD} treats rational symplectic splittings of integral maps, obtaining the half bound when the splitting separates the positive rates into blocks with one distinct positive rate per block, possibly after taking a power. See also \cite{FDpar} for elliptic and parabolic maps. Our earlier work on higher-dimensional cat maps \cite{Cat} covers compatible torus Weyl quantizations with exact Egorov covariance, including neutral Jordan blocks and logarithmic quasimodes, without a rational splitting. Our paper \cite[Theorem~1]{Ano} concerns Laplace quasimodes on closed manifolds with Anosov geodesic flow. We use the idea of comparing a deformed product with its undeformed unitary iterate from these works. We give the full comparison here. The new propagation estimate uses a local graph and the nonlinear derivative cocycle in place of a global linear lift. All cited preprints serve only for comparison or attribution.
+
+The distinction between the two sides of \eqref{eq:pesin} matters outside the neutral case. In our partially hyperbolic geodesic examples \cite[Theorem~1]{Fail}, exact Laplace eigenfunctions in dimension $2m$ have a limit of entropy at most $2$. Along its support the strong unstable exponent is $2$, and the center contributes $2m-2$ additional positive exponents of $3/2$. Half the ambient sum is $(3m-1)/2>2$ for $m\ge2$. Half the strong unstable sum is only $1$. Thus partial hyperbolicity alone fails to give a general half bound for the full positive sum in that flow setting. This comparison neither disproves a strong-bundle inequality there nor proves necessity of neutrality for Toeplitz maps.
+
+In fact the choice of splitting itself can matter. For the matrices $A,T_0$ of Section~\ref{sec:example}, consider $A^2\oplus A\oplus T_0$. One can designate just the fastest pair as strong and put $A\oplus T_0$ in the center. This gives a dominated, non-neutral center. Grouping both expanding lines together and both contracting lines together leaves just $T_0$ in the center. Theorem~\ref{th:half} then counts both positive rates for the very same map. The prequantum and half-form lifts in Section~\ref{sec:lift} work for this integral linear example in dimension six as well.
+
+\subsection{How the scales enter the proof}
+
+We first compose $q$ iterates with their phases intact. For each fixed large $q$, unitarity determines a factor bounded by $2^{d/2}J_q^{-1/2}$ on the graph of $F=f^q$. To integrate a chain of such kernels we predict the unstable coordinate from the next point and all remaining coordinates from the preceding point. A weighted norm makes the joint change of variables injective on a product of small balls. Its cost per block is at most $C_0B_q^\ell$, where $\log B_q=o(q)$. No fastest expansion rate appears in the charge for a block.
+
+These balls may become very small as $q$ grows. We therefore encode $r$ successive visits by one positive observable of length $T=qr$. Interpolation of products of these observables over $K\log N$ iterates yields an entropy inequality for every fixed $r$. Only after taking the quantum limit do we let $r$ grow, with the partition held fixed. Sections~\ref{sec:kernel}--\ref{sec:entropy} prove the two theorems. Section~\ref{sec:example} gives the coupled example. Section~\ref{sec:loss} isolates the exact loss caused by taking moduli, and Appendix~\ref{sec:cubic} examines one cubic insertion in the linear model.
+
+\section{A fixed iterate of the quantum map}\label{sec:kernel}
+
+\subsection{Graph calculus and normalization}
+
+Zelditch \cite{Zel} studied quantized contact transformations in the Toeplitz setting. We use the K\"ahler graph convention of Charles \cite[\S4.2, (8)]{Cha}. Extend $U_N$ by zero on $\HH_N^\perp$ and denote the extension by $\widehat U_N$. For a fixed positive integer $q$, put
+\[
+  F=f^q,\qquad \Gamma_q=\{(Fx,x):x\in X\},\qquad
+  d_q(y,x)=\dist((y,x),\Gamma_q),\qquad \rho_N=(N/2\pi)^d ,
+\]
+using the product metric on $X\times\bar X$. In output--input order the kernel of $\widehat U_N^q$ relative to $\dd V$ has, near $\Gamma_q$, the form
+\begin{equation}\label{eq:graph}
+ K_{q,N}(y,x)=\rho_N\calE(y,x)^N b(y,x,N)+O_q(N^{-\infty}),
+ \qquad b\sim\sum_{j\ge0}N^{-j}b_j .
+\end{equation}
+Here $\calE$ is a section of $L\boxtimes\bar L$ of norm one on the graph and strictly less than one off it. Its restriction is parallel along the graph, and $\bar\partial\calE$ vanishes there to infinite order. The symbol expansion is smooth in fixed charts, with almost holomorphic coefficients in $E\boxtimes\bar E$. The kernel is $O_q(N^{-\infty})$ outside every fixed graph neighborhood. A rapid estimate means a bound by $C_M N^{-M}$ for each $M$, allowing dependence on the indicated fixed data.
+
+At time one the graph section restricts to $\calE(fx,x)=\tilde f(u)\otimes\bar u$ for a connection-preserving unitary lift $\tilde f$ and any unit $u\in L_x$. We assume the graph calculus at time one. The composition theorem \cite[Theorem~4.2.2]{Cha} gives \eqref{eq:graph} for each fixed $q$ by induction. The same conclusion holds on a subsequence with the stated expansions, since fixed compositions only use estimates at the level being composed. In fixed vector rank, local composition sums over finitely many internal indices. The internal points of a composable chain on the graph are determined by the first point. Infinitesimally, with endpoints fixed, vanishing of all linearized normal errors forces $\delta x_{j+1}=Df_{x_j}\delta x_j$ and $\delta x_0=0$, hence all variations vanish. The composition takes place in full phase space, so singular projections onto position coordinates cause no extra branches.
+
+The other normalization we need is the leading diagonal Bergman expansion
+\begin{equation}\label{eq:berg}
+                 \Pi_N(x,x)=\rho_N(I+O(N^{-1})).
+\end{equation}
+With the curvature normalization of Ma and Marinescu \cite[Ch.~4]{MM}, the leading volume is $N^d(\omega/2\pi)^d/d!$, giving \eqref{eq:berg} relative to $\dd V$. This expansion involves only the fixed complex geometry. For background on stronger forbidden-region estimates for Toeplitz eigenfunctions see Deleporte \cite{Del}. The off-graph estimate below uses a local quadratic expansion with a rapid additive remainder. No global Gaussian decay for a smooth Bergman kernel is required.
+
+\subsection{The determinant on the graph}
+
+For a real symplectic map $M$ between Hermitian symplectic spaces in orthonormal symplectic frames set
+\[
+ C(M)=I+MM^*,\qquad a(M)=2^{d/2}\det C(M)^{-1/4}.
+\]
+Here $*$ is the real metric adjoint. Write $Mz=Pz+Q\bar z$ in complex coordinates and $\mathcal V(M)=\max_{0\le j\le D}\op{\bigwedge^j M}$. If $s_1,\ldots,s_d\ge1$ are the larger singular values in the reciprocal pairs, then
+\begin{equation}\label{eq:lin}
+ a(M)^{-2}=|\det_{\C}P|=\prod_{j=1}^d\frac{s_j+s_j^{-1}}{2},
+ \qquad 2^{-d}\mathcal V(M)\le a(M)^{-2}\le\mathcal V(M).
+\end{equation}
+Indeed the positive factor in the polar decomposition is symplectic. Its eigenspaces at reciprocal eigenvalues are paired by $J$, and its $1$-eigenspace is complex. Thus a diagonal squeeze lies between two unitary maps. On each squeezed plane the complex linear part is $(s_j+s_j^{-1})/2$, and $\mathcal V(M)=\prod_j s_j$. In particular,
+\begin{equation}\label{eq:volume}
+ a(DF_x)\le 2^{d/2}J_q(x)^{-1/2},
+ \qquad J_q(x)\le\op{\textstyle\bigwedge^k DF_x}\le\mathcal V(DF_x).
+\end{equation}
+This compares the actual $k$-volume of an unstable parallelepiped with the maximal exterior volume. It never replaces that volume by the $k$th power of a single rate.
+
+\begin{lemma}[Kernel of one block]\label{lem:kernel}
+For every fixed $q$ and every sufficiently small positive tube radius, there is a measurable kernel $G_{q,N}$ supported in that tube such that, for $N$ sufficiently large,
+\begin{align}
+ |G_{q,N}(y,x)|&\le 2^{1+d/2}\rho_N J_q(x)^{-1/2}
+                     \exp(-N d_q(y,x)^2/4),\label{eq:gauss}\\
+ \sup_{x,y}|K_{q,N}(y,x)-G_{q,N}(y,x)|&=O_q(N^{-\infty}).\label{eq:rapid}
+\end{align}
+The admissible radii and level thresholds may depend on $q$. The constants displayed in \eqref{eq:gauss} do not.
+\end{lemma}
+
+\begin{proof}
+Near the graph write $S=\log|\calE|$ and $\nabla\calE/\calE=\dd S+\ii\alpha$. Let $\mathcal J=(J,-J)$ and $\Omega=\omega\oplus(-\omega)$. The almost holomorphic equation gives $\alpha=-\dd S\circ\mathcal J$ to first order along the graph. Curvature gives $\dd\alpha=-\Omega$. Since $\dd S=0$ at every point of the graph, $\Hess S$ vanishes with one tangent argument. For $v$ tangent to the graph,
+\[
+ -|v|^2=\dd\alpha(v,\mathcal Jv)
+ =\Hess S(v,v)+\Hess S(\mathcal Jv,\mathcal Jv).
+\]
+The graph is Lagrangian, so $\mathcal J$ maps its tangent space onto its normal space. The normal Hessian is minus the metric. Taylor expansion in normal geodesics and compactness give $S\le-d_q^2/4$ on a possibly $q$-dependent tube.
+
+At fixed $x$, set $M=DF_x$. The squared normal projection of $(v,0)$ gives
+\begin{align*}
+ -2S(\exp_{Fx}v,x)
+ &=\min_w\big(|v-Mw|^2+|w|^2\big)+O_q(|v|^3)\\
+ &=\ip{C(M)^{-1}v}{v}+O_q(|v|^3).
+\end{align*}
+The second equality follows by solving $(I+M^*M)w=M^*v$. Unitarity gives the exact identity
+\[
+       \int_X K_{q,N}(y,x)^*K_{q,N}(y,x)\,\dd V(y)=\Pi_N(x,x).
+\]
+Divide by $\rho_N$ and put $v=N^{-1/2}w$. For this limit alone we may use $\dist(y,Fx)\le(1+\operatorname{Lip} F)d_q(y,x)$, by comparison with a nearest graph point. This gives an integrable Gaussian majorant for fixed $q$. Using \eqref{eq:berg} and \eqref{eq:graph}, we get, with $b_*=b_0(Fx,x)$,
+\[
+ I=(2\pi)^{-d}\int_{\R^{2d}} e^{-\ip{C(M)^{-1}w}{w}}\,\dd w\, b_*^*b_*
+    =2^{-d}\sqrt{\det C(M)}\, b_*^*b_* .
+\]
+In particular $\op{b_*}=a(M)$ exactly.
+
+For fixed $q$ this norm has positive minimum in $x$. In finitely many smaller charts about the graph, shrink the tube and increase the level threshold so that $\op{b(y,x,N)}\le2a(DF_x)$. Use charts containing both $(y,x)$ and $(Fx,x)$, which is possible by uniform continuity at fixed $q$. Select the first applicable chart at each point and keep its main term in \eqref{eq:graph}, setting it to zero outside the tube. The errors have uniform rapid sup bounds at this $q$, also on the discarded region. Equation~\eqref{eq:volume} gives \eqref{eq:gauss} without a chart count.
+\end{proof}
+
+For smooth $b$, the kernel of $M_b\widehat U_N-\widehat U_NM_{b\circ f}$ contains the factor $b(y)-b(fx)=O(d_1(y,x))$. For $q=1$, the Lipschitz bounds for $f$ and $f^{-1}$ compare $d_1$ from below with a constant times either endpoint error. Both Schur integrals in \eqref{eq:gauss} with this factor are $O_b(N^{-1/2})$, by absorbing $d_1$ into half the Gaussian. On compression we obtain
+\begin{equation}\label{eq:invar}
+           \op{U_N^*Q_bU_N-Q_{b\circ f}}=O_b(N^{-1/2}).
+\end{equation}
+Positivity and $Q_1=I$ give probability limits. Equation~\eqref{eq:invar} and \eqref{eq:res} give invariance in Theorem~\ref{th:half}. Summation and cancellation of consecutive terms give invariance in Theorem~\ref{th:window}, with an additional error at most $2\op{b}_\infty/L_N$.
+
+\section{Integrating a chain of graph kernels}\label{sec:chain}
+
+Symplectic invariance gives $\omega(E^s,E^s\oplus E^c)=0$ by forward iteration, since exponential contraction dominates \eqref{eq:center}. Thus $\dim E^s\le k$ by nondegeneracy. Backward iteration gives the reverse inequality. Set
+\[
+ H=E^c\oplus E^s,\qquad H'=E^u\oplus E^c,
+ \qquad \dim H=\dim H'=\ell .
+\]
+For $F=f^q$ define
+\begin{align*}
+ A_q&=\max\{\op{DF^{-1}|_{E^u}}_\infty,\op{DF|_{E^s}}_\infty\},\\
+ B_q&=1+\max\{\op{DF|_H}_\infty,\op{DF^{-1}|_{H'}}_\infty\}.
+\end{align*}
+The bundle projections are uniformly bounded by continuity and compactness. For every $\epsilon>0$ the two center norms at time $q$ are at most $C_\epsilon e^{\epsilon q}$. Resolving a vector in $H$ or $H'$ into its summands therefore gives
+\begin{equation}\label{eq:B}
+ A_q\le Ce^{-\gamma q},\qquad B_q\le C'_\epsilon e^{\epsilon q},\qquad
+ A_qB_q\longrightarrow0,\qquad q^{-1}\log B_q\longrightarrow0 .
+\end{equation}
+In particular $B_q$ can be unbounded. The factor $1+\operatorname{Lip}F$ used in the fixed-$q$ normalization may grow exponentially. Using it for every integration in a chain would destroy \eqref{eq:B}. We keep distance to the graph as the Gaussian variable.
+
+\begin{proposition}[Chain estimate]\label{prop:chain}
+There are constants $C,C_0\ge1$ independent of $q,n,N$ with the following property. For each sufficiently large $q$ there are a finite cover by open balls $O_a$, a choice of $G=G_{q,N}$ as in Lemma~\ref{lem:kernel} and a threshold $N_q$. Put
+\[
+ \alpha_a=\tfrac12\inf_{O_a}\log J_q,\qquad D_q=C_0B_q^\ell .
+\]
+The oscillation of $\tfrac12\log J_q$ in each ball is at most one. For $N\ge N_q$, $n\ge1$ and measurable $|b_j|\le1$ supported in $O_{a_j}$,
+\begin{equation}\label{eq:chain}
+ \op{GM_{b_{n-1}}\cdots GM_{b_0}}_{2\to2}
+ \le C N^{k/2}D_q^n\exp\left(-\sum_{j=0}^{n-1}\alpha_{a_j}\right).
+\end{equation}
+\end{proposition}
+
+\subsection{Coordinates and admissible pairs}
+
+Use normal coordinates at $p$ followed by the linear decomposition $T_pX=E^u_p\oplus H_p$, with orthonormal frames inside the two summands. Denote the resulting functions by $(u_p,c_p)$. They are smooth in the point being measured. Coordinate derivatives, inverse derivatives and volume densities are bounded uniformly on larger charts of fixed small radius. Metric balls centered at $p$ become ellipsoids. We align the coordinates only at $p$, so neither a derivative of a bundle nor an invariant foliation is needed.
+
+At $Fp$, the differential of $u_p\circ F^{-1}$ kills $H_{Fp}$ and has norm at most $C A_q$. At $F^{-1}p$ the differential of $c_p\circ F$ kills $E^u_{F^{-1}p}$ and has norm at most $C B_q$. The constant includes the angle bound. For fixed $q$, continuity gives
+\begin{equation}\label{eq:der}
+ \op{\dd(u_p\circ F^{-1})}\le C A_q\ \text{ near }Fp,\qquad
+ \op{\dd(c_p\circ F)}\le C B_q\ \text{ near }F^{-1}p
+\end{equation}
+with twice the original constant. The neighborhoods can be chosen of common positive radius at this $q$ by compactness of the space of adapted frames. Shrink them to keep the compositions defined. Use the same construction for $F^{-1}$ with $E^s,H'$ in place of $E^u,H$.
+
+Choose the ball diameters and tube radius so small that whenever a pair $(y,x)$ in the tube belongs to balls centered at $p',p$, the \emph{whole} ball at $p'$ lies in the first neighborhood of \eqref{eq:der} for $p$ and the whole ball at $p$ in the second for $p'$. Indeed if $(Fz,z)$ is nearest to $(y,x)$, then $z$ is within the ball diameter plus tube radius of $p$, and $Fz$ is as close to $p'$. Apply uniform continuity of $F,F^{-1}$ and leave half the available radii as margins. This also keeps the minimizing segments from $x$ to $z$ and from $y$ to $Fz$ inside the required domains. The same choices work in reverse time, after further shrinking.
+
+For the unrestricted last output reserve a ball centered at $Fp$ for each possible last input center $p$. First give these output balls diameter half the admissible maximum. Then shrink the input balls and tube further until
+$\dist(y,Fp)\le\dist(y,Fz)+\dist(Fz,Fp)$ places every output from the last input ball in its reserved ball. Finally impose the oscillation condition by continuity of $J_q$ and extract a finite input cover. No sum over possible output balls will be needed.
+
+Inserting $u_p(z)$ and $c_{p'}(Fz)$, respectively, and integrating the derivative bounds gives, on each contributing pair,
+\begin{align}
+ |u_p(x)-u_p(F^{-1}y)|&\le C d_q(y,x),\nonumber\\
+ |c_{p'}(y)-c_{p'}(Fx)|&\le C B_q d_q(y,x).\label{eq:pred}
+\end{align}
+Here $A_q\le1$ and $B_q\ge1$. A fast unstable direction may force a very small chart radius in \eqref{eq:der}. It costs nothing in \eqref{eq:pred} because the whole unstable space is predicted backwards.
+
+\subsection{A single change of variables on the product}
+
+Fix the endpoints $x_0,x_n$ and the successive ball centers $p_j$. We need only consider the case of at least one contributing tuple. Write $\xi_j=(u_j,c_j)(x_j)$ with $(u_j,c_j)=(u_{p_j},c_{p_j})$. On the full product of internal balls set, for $1\le j<n$,
+\begin{equation}\label{eq:R}
+ R_j^u=u_j(x_j)-u_j(F^{-1}x_{j+1}),\qquad
+ R_j^c=c_j(x_j)-c_j(Fx_{j-1}).
+\end{equation}
+The choice of neighborhoods ensures that the functions are defined on this entire product, even where the integrand vanishes. On contributing tuples \eqref{eq:pred} gives
+\begin{equation}\label{eq:sum}
+ \sum_{j=0}^{n-1}d_q(x_{j+1},x_j)^2
+ \ \ge\ c\sum_{j=1}^{n-1}\left(|R_j^u|^2+B_q^{-2}|R_j^c|^2\right).
+\end{equation}
+Each edge is used at most twice.
+
+Write $R=I-\mathcal T$ in the $\xi$ coordinates. Each unstable row of $\mathcal T$ uses only the next point and each complementary row only the preceding point, with respective derivative bounds $CA_q$ and $CB_q$ including inverse coordinate derivatives. Use
+\[
+ t=\sqrt{B_q/A_q},\qquad \op{\delta\xi}_t=\max_j t^{-j}|\delta\xi_j|.
+\]
+For all sufficiently large $q$, throughout the product and independently of $n$,
+\begin{equation}\label{eq:weighted}
+ \op{\dd\mathcal T}_t\le C(A_qt+B_q/t)=2C\sqrt{A_q B_q}\le\tfrac12 .
+\end{equation}
+A segment stays in the convex coordinate product. Integration along it gives
+$\op{R(\xi)-R(\xi')}_t\ge \op{\xi-\xi'}_t/2$, hence injectivity even on disconnected contributing sets. Every eigenvalue of $\dd\mathcal T$ has modulus at most $1/2$, so
+\begin{equation}\label{eq:det}
+                  |\det\dd R|\ge 2^{-D(n-1)} .
+\end{equation}
+The weights act by similarity on the derivative and make no contribution to this determinant. This argument treats the $k$ unstable coordinates as one vector. It needs only the slowest uniform expansion in \eqref{eq:weighted}, while \eqref{eq:volume} keeps the full product of the rates.
+
+On using \eqref{eq:gauss} and factoring out $\exp(-\sum_j\alpha_{a_j})$, we may change variables by \eqref{eq:R} and enlarge the image to Euclidean space. By \eqref{eq:sum} and \eqref{eq:det} the cost per internal variable, including bounded coordinate densities, is at most
+\begin{equation}\label{eq:internal}
+ C\int_{\R^k\times\R^\ell}
+  \exp\{-cN(|u|^2+B_q^{-2}|v|^2)\}\,\dd u\,\dd v
+ \le C' N^{-d} B_q^\ell .
+\end{equation}
+The $n$ kernel factors have size proportional to $N^{dn}$ before integration. We next recover a further $N^{-\ell/2}$ at either endpoint.
+
+\subsection{The two Schur integrals}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:chain}]
+Let $P_n(y,x)$ denote the product kernel. For fixed $x_0=x$ integrate its absolute product over all other variables, using the reserved ball for $x_n$. Hold $u_n(x_n)$ fixed, append $c_n(x_n)$ to the internal variables and add the rows
+\[
+                  R_n^c=c_n(x_n)-c_n(Fx_{n-1}).
+\]
+The final domain is a slice of an ellipsoid, hence convex. The new rows use only the preceding variable besides their identity part. The last internal unstable row may now differentiate in $c_n$, still with the first bound of \eqref{eq:der}. Using weight $t^{-n}$ there gives \eqref{eq:weighted} unchanged. Thus the enlarged map is injective and its absolute Jacobian is at least $2^{-D(n-1)-\ell}$. Equation~\eqref{eq:sum} includes the extra term $B_q^{-2}|R_n^c|^2$ on its right with the same choice of $c$. These statements also hold for $n=1$, when the map is just translation in $c_1$.
+
+The extra Gaussian integral is bounded by $C B_q^\ell N^{-\ell/2}$. The free $k$ coordinates have uniformly bounded volume. Combining this with \eqref{eq:internal} gives
+\begin{align*}
+ \sup_x\int |P_n(y,x)|\,\dd V(y)
+ &\le C (C_0B_q^\ell)^n e^{-\sum_j\alpha_{a_j}}\,
+             N^{dn-d(n-1)-\ell/2}\\
+ &=C D_q^n e^{-\sum_j\alpha_{a_j}}N^{k/2}.
+\end{align*}
+
+For fixed $x_n=y$ reverse the chain and use $F^{-1}$ with the coordinates $(s_j,h_j)$ adapted to $E^s,H'$. Interchanging the two factors of the product metric preserves the graph distances in reverse time. The new rows, in the original indexing, are
+\begin{align*}
+ s_j(x_j)-s_j(Fx_{j-1}) &\quad (1\le j<n),\\
+ h_j(x_j)-h_j(F^{-1}x_{j+1}) &\quad (0\le j<n).
+\end{align*}
+Hold $s_0(x_0)$ fixed and use weight $t^{-(n-j)}$ at $x_j$. The endpoint $x_0$ already belongs to its input ball. The amplitude factors were bounded by the \emph{forward} charges before either change of variables. Thus there is no comparison of determinants along different approximate orbits. The second Schur integral obeys the same bound, proving \eqref{eq:chain}.
+\end{proof}
+
+\subsection{Remainders and long products}
+
+Put $V=\widehat U_N^q$ and $e_{q,N}=\op{V-G}_{2\to2}$. By \eqref{eq:rapid} and finite volume, $e_{q,N}=O_q(N^{-\infty})$. Since $\op{V}=1$, replacing every $G$ by $V$ in the product in \eqref{eq:chain} adds at most
+\begin{equation}\label{eq:tel}
+ n e_{q,N}(1+e_{q,N})^{n-1}=O_{q,K}(N^{-\infty})
+             \qquad(nq\le K\log N)
+\end{equation}
+to the norm bound, for \emph{any} fixed $K>0$. This telescoping takes place in operator norm. Propagating a remainder by products of absolute kernels would entail a different estimate.
+
+\section{Positive observations and entropy}\label{sec:entropy}
+
+\subsection{One observable for a fixed itinerary}
+
+Fix $q$ as in Proposition~\ref{prop:chain} and a smooth partition of unity $b_a\ge0$, $\supp b_a\Subset O_a$. The compressed functions give a positive operator valued measure, as in the localization procedure of Charles and Polterovich \cite{CP}. We require this positivity for an entire itinerary. To obtain it, fix $r\ge1$, put $T=qr$, and for $w=(a_0,\ldots,a_{r-1})$ set
+\begin{equation}\label{eq:names}
+ b_w(x)=\prod_{j=0}^{r-1} b_{a_j}(F^jx),\qquad Q_w=Q_{b_w},\qquad
+ L_w=\sum_{j=0}^{r-1}\alpha_{a_j}-r\log D_q .
+\end{equation}
+Omit identically zero symbols. Since $\sum_w b_w=1$, the $Q_w$ are positive contractions with exact sum $I$. Their definition requires no commutation of operators. By the oscillation bound and the determinant cocycle,
+\begin{equation}\label{eq:charge}
+ L_w\ge\tfrac12\log J_T(x)-T\delta_q\quad(x\in\supp b_w),\qquad
+ \delta_q=\frac{1+\log C_0+\ell\log B_q}{q}\longrightarrow0 .
+\end{equation}
+
+\begin{lemma}\label{lem:word}
+For $W=U_N^T$, every fixed $K>0$ and $mT\le K\log N$,
+\begin{equation}\label{eq:word}
+ \op{WQ_{w_m}\cdots WQ_{w_1}}\le
+ C N^{k/2}\exp\left(-\sum_{i=1}^m L_{w_i}\right)+O_{q,r,K,b}(N^{-\infty})
+\end{equation}
+uniformly in the words.
+\end{lemma}
+
+\begin{proof}
+Choose $0\le\eta_a\le1$ supported in $O_a$ and identically one on a neighborhood of $\supp b_a$. On holomorphic inputs $WQ_w$ is the restriction of $V^rM_{b_w}$. Replace the latter on the ambient space by
+\begin{equation}\label{eq:insert}
+ V M_{\eta_{a_{r-1}}}\cdots V M_{\eta_{a_1}} V M_{b_w},
+\end{equation}
+with just $V M_{b_w}$ if $r=1$. In the difference of the two kernel integrals the multiplier is
+$b_w(x_0)(1-\prod_{j=1}^{r-1}\eta_{a_j}(x_j))$. Its support is disjoint from the set of exact trajectories $x_j=F^jx_0$, since $F^j(\supp b_w)\subset\supp b_{a_j}$. Compactness gives a positive lower bound on the maximum edge distance there. At least one kernel is rapidly small and the others are $O_q(N^d)$. Since $r$ is fixed, this proves rapid error in operator norm, uniformly on the finite alphabet.
+
+Both operators are contractions with holomorphic output. The insertion errors in $m$ factors thus add at most $m$ times their maximum. In \eqref{eq:insert} the initial symbol is supported in $O_{a_0}$ and all subsequent multipliers are in their assigned balls. Apply \eqref{eq:chain} and \eqref{eq:tel} to $n=mr$ blocks and absorb $D_q^{mr}$ via \eqref{eq:names}.
+\end{proof}
+
+For example, given $K\ge1$, we could first choose $q$ so large that $\delta_q\le K^{-2}$. Replacing the $L_{w_i}$ in the principal estimate by half the logarithmic Jacobians at any points of the respective supports would then cost at most $e^{mT\delta_q}\le N^{1/K}$. We will keep the adjusted charges. There is no need to let $q$ depend on $N$.
+
+\subsection{Interpolation with an exact value at zero}
+
+Let $\pi$ be any strictly positive probability vector on the retained alphabet. For a unit vector $v$, define
+\[
+ s_w=L_w+\log\pi_w,\qquad S_0=\sum_w s_w Q_w,\qquad
+ A(z)=W\sum_w e^{zs_w}Q_w,\qquad
+ \Phi(z)=\ip{A(z)^m v}{W^m v}.
+\]
+On $\Re z=0$ the sum after $W$ compresses multiplication by a function of modulus at most one, so $|\Phi|\le1$. On $\Re z=1$ expand all words. The factors $e^{L_w}$ cancel those in \eqref{eq:word} and the products of the probabilities sum to one. The rapid error is multiplied by at most
+\[
+    \left(\sum_w\pi_w e^{L_w}\right)^m\le \exp(m\max_w L_w).
+\]
+This is bounded by a fixed power of $N$ for fixed $q,r,K,b$. Hence $|\Phi|\le C'N^{k/2}$ on that edge. The finite exponential sum is bounded on the closed strip for each $N$. The three-lines theorem gives
+\[
+ \log|\Phi(x)|\le x(\tfrac{k}{2}\log N+\log C'),\qquad 0\le x\le1.
+\]
+The second vector in $\Phi$ ensures $\Phi(0)=1$ for every $v$. Taking the right derivative there, using $A(0)=W$ and $A'(0)=WS_0$, gives
+\begin{equation}\label{eq:derivative}
+ \sum_{j=0}^{m-1}\ip{S_0W^j v}{W^j v}
+  =\Re\Phi'(0)\le \tfrac{k}{2}\log N+\log C'.
+\end{equation}
+Indeed, in the term with $j$ powers to the right of $A'(0)$, the other $m-j$ unitaries cancel against the second vector. The expectations are real since $S_0$ is self-adjoint.
+
+\subsection{Passing to a classical probability law}
+
+For Theorem~\ref{th:half}, take $m=\lfloor K\log N/T\rfloor$ for arbitrary fixed $K>0$. By \eqref{eq:res},
+\[
+ \max_{0\le j<m}\op{W^jv_N-z_N^{jT}v_N}
+ \le K\log N\,\op{(U_N-z_N)v_N}=o(1).
+\]
+Since $\op{S_0}\le\max_w|s_w|$ is bounded for the fixed data, divide \eqref{eq:derivative} by $mT$ and take the given subsequential limit. Writing $p_w=\int b_w\,\dd\mu$, we get
+\begin{equation}\label{eq:class}
+          \frac1T\sum_w p_w(L_w+\log\pi_w)\le\frac{k}{2K}.
+\end{equation}
+
+For Theorem~\ref{th:window}, take $m=\lfloor L_N/T\rfloor$, using any fixed larger budget than $K$ in Lemma~\ref{lem:word}. Average \eqref{eq:derivative} over the $T$ initial vectors $U_N^a v_N$, $0\le a<T$. After division by $mT$ the left side is
+\[
+ \frac1T\left(\frac1{mT}\sum_{i=0}^{mT-1}\ip{S_0U_N^i v_N}{U_N^i v_N}\right).
+\]
+At most $T-1$ iterates have been omitted, and $mT/\log N\to K$. This gives \eqref{eq:class} with $\nu$ in place of $\mu$.
+
+Use $\mu$ for either limiting law. In \eqref{eq:class} take $\pi=(1-\tau)p+\tau\,\mathrm{unif}$ and let $\tau\downarrow0$. This step follows the quantum limit, so an arbitrarily small nonzero $\pi_w$ raises no uniformity issue. With $0\log0=0$, invariance, \eqref{eq:charge} and $\sum_w b_w=1$ give
+\begin{equation}\label{eq:H}
+ \frac{H(p)}{qr}\ge \tfrac12\int\varphi\,\dd\mu-\delta_q-\frac{k}{2K},
+ \qquad H(p)=-\sum_w p_w\log p_w .
+\end{equation}
+
+\subsection{Removing the smoothing error}
+
+Assign each point to the first ball of the cover containing it, giving a fixed Borel partition $\mathcal P=(P_a)_{a=1}^s$. For $0<\eta<1/2$ take compact $C_a\subset P_a$ with total mass at least $1-\eta$. Choose smooth $0\le\chi_a\le1$ equal to one on $C_a$, with disjoint supports compactly contained in the respective $O_a$. Given any smooth subordinate partition of unity $\beta_a$, use
+\[
+             b_a=\chi_a+\left(1-\sum_i\chi_i\right)\beta_a .
+\]
+These form an admissible partition with $b_a=1$ on $C_a$. Keep them fixed as $r$ varies.
+
+For $x$ with law $\mu$, draw conditionally independent labels $Y_j$ with law $(b_a(F^jx))_a$, $0\le j<r$. Their joint law is $p$. Let $Z_j$ be the partition label of $F^jx$. Invariance gives $\Pr(Y_j\ne Z_j)\le\eta$. Revealing first the error indicator and then the label in case of error gives
+\[
+ H(Y_j\mid Z_j)\le H_2(\eta)+\eta\log s=:\epsilon_\eta,\qquad
+ H_2(t)=-t\log t-(1-t)\log(1-t).
+\]
+By the chain rule and conditioning,
+\begin{align*}
+ H(p)&\le H(Z_0,\ldots,Z_{r-1})+\sum_{j=0}^{r-1}H(Y_j\mid Z_j)\\
+ &\le H_\mu\left(\bigvee_{i=0}^{qr-1}f^{-i}\mathcal P\right)+r\epsilon_\eta ,
+\end{align*}
+since the join at times $0,q,\ldots,(r-1)q$ is coarser than the full join.
+
+Divide by $qr$. As $r\to\infty$, subadditivity gives $h_\mu(f,\mathcal P)\le h_\mu(f)$ for the limit of the full join term. Now let $\eta\downarrow0$, still with $q$ and $s$ fixed. Equation~\eqref{eq:H} yields
+\[
+ h_\mu(f)\ge \tfrac12\int\varphi\,\dd\mu-\delta_q-\frac{k}{2K}.
+\]
+Letting $q\to\infty$ proves Theorem~\ref{th:window}. For quasimodes we may then let $K\to\infty$, proving Theorem~\ref{th:half}. In particular, no size of cover, tube radius or symbol seminorm has to be controlled while $q$ varies in a quantum limit.\hfill$\square$
+
+\section{A nonlinear map with a shearing center}\label{sec:example}
+
+We construct a map in which a conserved coordinate changes the unstable exponent. This gives a test for a product conjugacy that uses only dynamics on one invariant torus.
+
+\begin{proposition}\label{prop:example}
+There is a smooth symplectomorphism of a quantizable flat K\"ahler four-torus, admitting smooth unitary graph quantizations, with one-dimensional strong bundles and two-dimensional center satisfying
+\[
+            \sup_z\op{Df_z^{\pm n}|_{E^c_z}}\asymp 1+n .
+\]
+It is not $C^1$ diffeomorphically conjugate to a product of an Anosov diffeomorphism and a diffeomorphism with uniformly subexponential derivative in both time directions.
+\end{proposition}
+
+\subsection{The symplectic form and the map}
+
+Write $\T^4=\R^4/\Z^4$ with coordinates $(q,p,t,s)$ modulo one, using $q$ here for a position. Let $J$ be multiplication by $\ii$ in $z_1=q+\ii p$, $z_2=t+\ii s$. Take
+\begin{equation}\label{eq:omega}
+ \omega_0=\dd q\wedge\dd p+\dd t\wedge\dd s,\qquad
+ \omega=4\pi\omega_0=2\pi\ii\sum_{\nu=1}^2\dd z_\nu\wedge\dd\bar z_\nu .
+\end{equation}
+This is a closed $(1,1)$-form with metric $4\pi$ times the Euclidean metric. The six oriented coordinate two-tori generate $H_2(\T^4,\Z)$. The periods of $\omega/(2\pi)$ are $2$ on the $(q,p)$ and $(t,s)$ tori and zero on the four mixed tori. In particular
+\[
+ [\omega/2\pi]=2([\dd q]\smile[\dd p]+[\dd t]\smile[\dd s]),
+ \qquad \int_{\T^4}\frac{(\omega/2\pi)^2}{2}=4 .
+\]
+
+Put $x=(q,p)$ and
+\[
+ A=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+ T_0=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ \lambda=(3+\sqrt5)/2 .
+\]
+Use the periodic extension from the centered unit square of
+$V(q,s)=\varepsilon\phi(q)\phi(s)q^2s$, where $\varepsilon=2^{-15}$. Define
+\begin{equation}\label{eq:map}
+ f(x,t,s)=(g_s(x),\,t+s-V_s(q,s),\,s),\qquad
+ g_s(q,p)=A\binom{q}{p+V_q(q,s)} .
+\end{equation}
+Subscripts on $V$ denote partial derivatives. Before $A\oplus T_0$ the kick adds $V_q$ to $p$ and subtracts $V_s$ from $t$. It is invertible by the opposite kick. The extra terms in the pullback of $\omega_0$ are $\dd q\wedge\dd V_q-\dd V_s\wedge\dd s=0$. Both linear blocks have determinant one, so $f$ is symplectic. In coordinates $(q,s)$ with momenta $(p,-t)$ the kick adds the gradient of $V$.
+
+For an explicit cutoff convolve $\one_{[-3/8,3/8]}$ with two copies of the uniform probability density on $[-1/32,1/32]$ and then with the probability density proportional to $\exp(-1/(1-1024u^2))$ on the interior of this last interval, zero outside. The result $\phi$ is smooth, between zero and one, equal to one on $[-9/32,9/32]$, and supported on $[-15/32,15/32]$. Thus the extension is smooth. Each uniform density has distributional derivative of total variation $32$. Differentiating one copy or both gives $\op{\phi'}_\infty\le32$, $\op{\phi''}_\infty\le1024$. Using $|q|,|s|\le1/2$ on the support,
+\begin{equation}\label{eq:small}
+ \op{V_{qq}}_\infty\le
+ \frac{\varepsilon}{2}\left(2+2\cdot32+\frac{1024}{4}\right)
+ =161\varepsilon<1/200 .
+\end{equation}
+
+\subsection{The strong lines and the center plane}
+
+First consider the base cocycle
+\[
+ B(x,s)=D_xg_s=A\begin{pmatrix}1&0\\V_{qq}&1\end{pmatrix}.
+\]
+Both $\op{B-A}$ and $\op{B^{-1}-A^{-1}}$ are at most $3/200$, since $\op A=\op{A^{-1}}=\lambda<3$. In an orthonormal eigenbasis, expanding direction first, write $B=\left(\begin{smallmatrix}a&b\\c&e\end{smallmatrix}\right)$. For $|z|\le1/2$ the slope map $z\mapsto(c+ez)/(a+bz)$ has
+\[
+ |a+bz|\ge 5/2-9/400>2,\qquad |c+ez|\le 1/5+9/400<1 .
+\]
+It maps the interval into its interior and has derivative $(a+bz)^{-2}<1/4$. The same argument applies to $B^{-1}$ in the opposite eigenbasis. Iterating slopes from the past for $B$ and from the future for $B^{-1}$ gives continuous invariant lines $E_B^+$ and $E_B^-$ by uniform convergence. They lie in disjoint cones with a uniform angle. The leading coordinate in the expanding cone grows at least by two each step, and the endpoint slope norms are uniformly comparable. Thus the inverse transport on $E_B^+$ and forward transport on $E_B^-$ contract at rate $O(2^{-n})$.
+
+Along a bi-infinite orbit let $X_i=\delta x_i$, $Y_i=\delta t_i$, $S_i=\delta s_i$. The variational equations are
+\begin{equation}\label{eq:variation}
+ X_{i+1}=B_iX_i+b_iS_i,\quad S_{i+1}=S_i,\quad
+ Y_{i+1}=Y_i+c_iX_i+d_i S_i ,
+\end{equation}
+where $b_i=\partial_sg_s(x_i)$, $c_i=-D_xV_s$, $d_i=1-V_{ss}$ are bounded. Let $\mathcal B(i,j)$ be base transport from $j$ to $i$ in either direction, and let $P_i^\pm$ be the base projections onto $E_{B,i}^\pm$ along the opposite line. The bounded solution of $w_{i+1}=B_iw_i+b_i$ is
+\begin{equation}\label{eq:green}
+ w_i=\sum_{j<i}\mathcal B(i,j+1)P^-_{j+1} b_j
+       -\sum_{j\ge i}\mathcal B(i,j+1)P^+_{j+1} b_j .
+\end{equation}
+The sums converge uniformly by the contraction estimates. Subtracting $B_iw_i$ from $w_{i+1}$ leaves $(P^-_{i+1}+P^+_{i+1})b_i$. A homogeneous solution bounded in both time directions has zero projections on both lines. Thus $w_i$ is uniquely determined and continuous in the orbit point.
+
+On the invariant plane $X_i=w_i S_i$, the coordinates $(Y_i,S_i)$ evolve by
+\[
+    \begin{pmatrix}1&c_iw_i+d_i\\0&1\end{pmatrix}.
+\]
+Products and inverse products add or subtract bounded entries. The graph identifications and their inverses are uniformly bounded, giving $O(1+n)$ growth in both directions. On $x=0$ the coupling terms $b_i,c_i$ vanish, $d_i=1$ and $w_i=0$. The center map there is exactly $T_0$, giving the matching lower bound.
+
+For the stable line take $S_i=0$, $X_i\in E_{B,i}^-$ and $Y_i=-\sum_{j\ge i}c_jX_j$, where $X_j=\mathcal B(j,i)X_i$. For the unstable line take $S_i=0$, $X_i\in E_{B,i}^+$ and $Y_i=\sum_{j<i}c_jX_j$. Both graphs are continuous by uniform convergence, satisfy \eqref{eq:variation} by subtraction, and contract exponentially in the required directions by the tail bounds. Linear independence follows first from the $S$ coordinate, then the two base lines and finally the free $Y$ coordinate. Exponential contraction dominates the linear center growth. The triangular equations are essential here, since smallness of a general symplectic perturbation alone would give no such control of the center.
+
+\subsection{An obstruction to product conjugacy}
+
+The torus $x=0$ is invariant, with $t\mapsto t+s$ on each circle of fixed $s$. Near $s=0$ the base matrix there has determinant one and trace $3+2\varepsilon s$. The largest exponent on this circle is
+\[
+     \log\left(\frac{3+2\varepsilon s+
+                \sqrt{(3+2\varepsilon s)^2-4}}{2}\right),
+\]
+by the invariant graphs above. In particular it varies with $s$.
+
+Suppose a $C^1$ diffeomorphism conjugates $f$ to $a\times b$ with $a$ Anosov and $b$ uniformly neutral on compact factors. Project the image of the invariant torus to the first factor. For rational $s$ of denominator $m$, the projected circle lies in $\operatorname{Fix}(a^m)$. This set is finite since it is compact and all its points are hyperbolic, hence isolated. The projection is constant in $t$ by connectedness, and continuity extends this to every $s$. Equivariance now puts each projected value in $\operatorname{Fix}(a)$. Connectedness in $s$ gives one fixed point for the entire torus. The top exponent of the product there is constant, since the second factor contributes only zero exponents. The bounded derivatives of the conjugacy and its inverse preserve the top growth rate. This contradicts the displayed variation.
+
+\subsection{Prequantum and half-form lifts}\label{sec:lift}
+
+Use $z$ now for a real point of the universal cover. On $\R^4\times\C$ take the connection and lattice action
+\begin{equation}\label{eq:preq}
+ \nabla=\dd-2\pi\ii\,\omega_0(z,\dd z),\qquad
+ a\cdot(z,u)=(z+a,e^{2\pi\ii\omega_0(a,z)}u),\qquad a\in\Z^4 .
+\end{equation}
+The cocycle discrepancy is $e^{2\pi\ii\omega_0(a,b)}=1$. The differential of the lattice phase cancels the change of the connection form under translation. As $\dd(\omega_0(z,\dd z))=2\omega_0$, the descended curvature is $-4\pi\ii\omega_0=-\ii\omega$. Its $(0,2)$ part vanishes, so $\nabla^{0,1}$ defines a holomorphic line bundle. Equation~\eqref{eq:omega} gives positivity and the computed integral class is $c_1(L)$.
+
+The integral linear map $D_0=A\oplus T_0$ lifts by $(z,u)\mapsto(D_0z,u)$ since it preserves $\omega_0$ and intertwines $a$ with $D_0a$. The kick is the time-one flow of $X_V=V_q\partial_p-V_s\partial_t$, with $\iota_{X_V}\omega=-4\pi\,\dd V$. On the unit circle bundle let $\theta=\dd\arg u-2\pi\omega_0(z,\dd z)$, so $\dd\theta=-\omega$ with pullbacks understood. Lift $X_V$ by requiring $\theta(\widetilde X_V)=-4\pi V$. Cartan's formula gives
+\[
+ \mathcal L_{\widetilde X_V}\theta
+        =-\iota_{X_V}\omega-4\pi\,\dd V=0 .
+\]
+The flow commutes with the circle action and preserves the connection. Composing its time-one lift with the linear lift gives a prequantum automorphism over $f$.
+
+The flat canonical bundle is trivialized by $\dd z_1\wedge\dd z_2$, so take a trivial half-form line with its square identified with that bundle. In the notation of \cite[\S1.3]{Cha}, the canonical-line comparison is inverse pullback to the transported polarization followed by the comparison of polarizations. It is everywhere invertible. Indeed, a real symplectic derivative preserves the Hermitian form $(2\ii)^{-1}\omega(\bar v,v)$ on the complexified tangent space. The transported polarization and the conjugate target polarization have opposite definite signs, hence are transverse. The projection defining the comparison is therefore an isomorphism. In the global frames the resulting nonzero scalar is constant for $D_0$. Choose a square root of that constant. Scaling the kick from zero to its given strength defines a smooth homotopy of nonzero scalars, so the covering $\C^*\to\C^*$, $u\mapsto u^2$, lifts this homotopy to a smooth square root. This is precisely a half-form lift. Charles's existence theorem \cite[Theorem~5.2.1]{Cha} now supplies unitary graph operators with full symbol. This proves Proposition~\ref{prop:example}.\hfill$\square$
+
+\section{The cost of taking absolute values}\label{sec:loss}
+
+We now examine the linear model $D_0=A\oplus T_0$ on the Euclidean cover, in standard symplectic units. The obstruction concerns a proposed kernel estimate. It does not produce a quantum limit violating Theorem~\ref{th:half}.
+
+\subsection{The exact coherent kernel}
+
+In Euclidean phase space of dimension $2d$ put $h=1/N$. Let $g_{x,h}$ be the Weyl translates of the unit vacuum
+$(\pi h)^{-d/4}e^{-|v|^2/(2h)}$. For $x=(q,p)$ the translation sends $\psi(v)$ to $e^{\ii p\cdot(v-q/2)/h}\psi(v-q)$. Plancherel in $p$ and normalization of the vacuum give a resolution of the identity with measure $\dd m_h(x)=(2\pi h)^{-d}\dd x$. If $\mathcal M$ is a metaplectic lift of $M$, then
+\begin{equation}\label{eq:coh}
+ |\ip{\mathcal M g_{x,h}}{g_{y,h}}|
+ =a(M)\exp\left(-\frac{\ip{C(M)^{-1}(y-Mx)}{y-Mx}}{2h}\right).
+\end{equation}
+Indeed the Wigner density of the input is $(\pi h)^{-d}e^{-|z-x|^2/h}$. Metaplectic covariance transports it by $M$ \cite[Ch.~4]{Fol}. With the Wigner Fourier normalization $(2\pi h)^{-d}$, Plancherel gives the squared overlap as $(2\pi h)^d$ times the integral of the product of the two Wigner densities. Completing the square gives $2^d/\sqrt{\det C(M)}$ times the squared exponential in \eqref{eq:coh}. The quadratic form is the squared distance from $(y,x)$ to the graph, as in Lemma~\ref{lem:kernel}.
+
+Take any sequence of real symplectic frames $S_i$ with $\op{S_i^{\pm1}}\le L$ and successive maps $M_i=S_{i+1}D_0 S_i^{-1}$. A segment of length $m$ starting at $i$ has product $B=S_{i+m}D_0^m S_i^{-1}$. Multiplication by bounded frames with bounded inverses on either side changes $\mathcal V$ by bounded factors, by exterior powers. The two expanding singular values of $D_0^m$ are $\lambda^m$ and $(\sqrt{m^2+4}+m)/2$. Hence, with $d=2$,
+\begin{equation}\label{eq:frame}
+ \mathcal V(B)\asymp_L\lambda^m(1+m),\qquad
+ a(B)\asymp_L \lambda^{-m/2}(1+m)^{-1/2}.
+\end{equation}
+Inserting coherent resolutions between the metaplectic factors gives exactly the kernel of a lift of $B$. Its supremum in modulus is $a(B)$, attained at the origin. When $|x|+|y|\le C\sqrt h$ its modulus is at least $e^{-C^2/2}a(B)$, since the graph contains the origin.
+
+\subsection{An exact subdivision criterion}
+
+Divide $n$ successive steps into $p$ nonempty blocks of lengths $m_1,\ldots,m_p$. Denote the block products in chronological order by $B_1,\ldots,B_p$, the full product by $M=B_p\cdots B_1$, and the tails by $L_j=B_p\cdots B_{j+1}$, so $L_0=M$, $L_p=I$. First compose exactly inside each block, then multiply the moduli \eqref{eq:coh} and integrate the $p-1$ internal points against $\dd m_h$. Write $\mathcal A(y,x)$ for the resulting positive kernel. Define
+\[
+ R=\frac{\sup_{x,y}\mathcal A(y,x)}{a(M)} .
+\]
+This compares the two uniform bounds, equivalently their centered values. The two Gaussian tails need not have the same width.
+
+\begin{theorem}[Loss from subdivision]\label{th:loss}
+For every sequence of subdivisions of this model with $n\to\infty$ and uniformly bounded frames and inverses,
+\begin{equation}\label{eq:criterion}
+                  \log R=o(n)\quad\Longleftrightarrow\quad p=o(n).
+\end{equation}
+For identity frames and $p=n$,
+\begin{equation}\label{eq:sharp}
+ R\asymp (1+n)^{-3/2}
+  \left(\frac{4}{a(D_0)\sqrt\lambda}\right)^n,\qquad
+             a(D_0)=(3\sqrt5/4)^{-1/2}.
+\end{equation}
+The base exceeds three. At $n=\lfloor K\log(1/h)\rfloor$, for fixed $K>0$, the centered absolute integral retains this loss relative to $a(M)$ if one inserts arbitrary factors in $[0,1]$ equal to one on a common fixed ball about zero at the internal points.
+\end{theorem}
+
+\begin{proof}
+The mass in $y$ of \eqref{eq:coh} relative to $\dd m_h$ is $a(B)\sqrt{\det C(B)}=2^d/a(B)$. Dividing by this mass yields a probability transition of mean $Bx$ and covariance $hC(B)$. Thus the independent noises propagate to the endpoint by $L_j$, giving
+\begin{align}
+ V&=\sum_{j=1}^p L_j C(B_j)L_j^*
+   = I+MM^*+2\sum_{j=1}^{p-1}L_jL_j^*,\label{eq:cov}\\
+ \mathcal A(y,x)&=\frac{2^{dp}}{\sqrt{\det V}\prod_j a(B_j)}
+      \exp\left(-\frac{\ip{V^{-1}(y-Mx)}{y-Mx}}{2h}\right),\nonumber\\
+ R&=\frac{2^{dp}}{a(M)\sqrt{\det V}\prod_j a(B_j)}\ge1 .\label{eq:ratio}
+\end{align}
+The last inequality is the triangle inequality for the original oscillatory integral at zero.
+
+Put $\tau_j=\sum_{i=1}^j m_i$. After shifting the initial index to zero, $L_j=S_nD_0^{n-\tau_j}S_{\tau_j}^{-1}$. The times $n-\tau_j$ are distinct, so in the order of quadratic forms,
+\[
+ V\le C_L S_n\left(\sum_{i=0}^n D_0^i(D_0^i)^*\right)S_n^*.
+\]
+In the eigenbasis of $A$ the hyperbolic part of the sum has entries $\sum_i\lambda^{2i}$ and $\sum_i\lambda^{-2i}$ on the diagonal. The shear part has determinant
+\begin{equation}\label{eq:shear}
+ \det\begin{pmatrix}\sum_i(1+i^2)&\sum_i i\\ \sum_i i&n+1\end{pmatrix}
+       =(n+1)^2\left(1+\frac{n(n+2)}{12}\right),
+\end{equation}
+where all sums run from zero to $n$. As $\det S_n=1$, this gives $\sqrt{\det V}\le C_L\lambda^n(1+n)^2$. By \eqref{eq:lin} and submultiplicativity,
+\[
+ \prod_j a(B_j)^{-1}\ge 2^{-dp/2}\mathcal V(M)^{1/2},\qquad
+ a(M)^{-1}\ge 2^{-d/2}\mathcal V(M)^{1/2}.
+\]
+Using \eqref{eq:frame} in \eqref{eq:ratio} gives $R\ge c_L\,2^{dp/2}/(1+n)$. Thus a sublinear logarithmic loss requires $p=o(n)$.
+
+Conversely $V\ge C(M)$ gives $1/(a(M)\sqrt{\det V})\le a(M)/2^d$. Equations~\eqref{eq:ratio} and \eqref{eq:frame}, then the arithmetic--geometric mean inequality, give
+\[
+ R\le C_L^{p+1}\left(\frac{\prod_j(1+m_j)}{1+n}\right)^{1/2}
+    \le C_L^{p+1}(1+n/p)^{p/2}.
+\]
+This proves sufficiency since $x\log(1+1/x)\to0$ as $x\downarrow0$.
+
+When $p=n$ and $S_i=I$, the sum in \eqref{eq:cov} uses every index with weight one or two. Thus $\sqrt{\det V}\asymp\lambda^n(1+n)^2$ by \eqref{eq:shear}. Substitution in \eqref{eq:ratio} proves \eqref{eq:sharp}, using $\det C(D_0)=45$.
+
+For the cutoff assertion, normalize the absolute integrand at zero endpoints to a probability law on the internal points. It is the Gaussian bridge
+\[
+ X_i=D_0X_{i-1}+\xi_i,\qquad X_0=0,\qquad X_n=0,
+\]
+obtained by conditioning the recursion with independent centered noises of covariance $hC(D_0)$ on its final value. Conditioning at zero keeps each linear combination centered and decreases its covariance by a positive semidefinite Schur complement term. For the stable and center coordinates use $X_i=\sum_{j=1}^iD_0^{i-j}\xi_j$ to obtain variance bounds $Ch$ and $Ch(1+n)^3$, respectively. For the unstable coordinate use $X_i=-\sum_{j=i+1}^nD_0^{i-j}\xi_j$ on the bridge, giving variance $Ch$. Chebyshev's inequality and a union bound place all intermediate points in the prescribed ball with probability $1-O(h(1+n)^4)$. This tends to one at the asserted lengths, proving the claim.
+\end{proof}
+
+In particular the power of $1/h$ lost by the stepwise absolute estimate increases linearly with the logarithmic time budget, up to lower order terms. Even at fixed large $q$ the density of equal blocks tends to $1/q$, which is positive. The proof of Theorem~\ref{th:half} pays the cost $\delta_q$ explicitly and only afterwards takes $q$ large. This distinction reconciles \eqref{eq:criterion} with that proof.
+
+\appendix
+\section{One cubic phase between linear propagators}\label{sec:cubic}
+
+We record a local calculation for the generating phase of \eqref{eq:map}. It tests how a single insertion interacts with the two hyperbolic directions near a singular real projection. The calculation concerns derivatives at zero coupling. The fixed map in Section~\ref{sec:example} has a nonzero kick at every step, and its entropy estimate used no expansion in the coupling.
+
+At a time $0\le j\le n$, propagate the initial packet forward and the final packet backward using lifts of
+\[
+      L_-=S_jD_0^j S_0^{-1},\qquad L_+=S_jD_0^{-(n-j)} S_n^{-1}.
+\]
+Denote these packets by $\psi_-$ and $\psi_+$ with original centers $x$ and $y$, where $|x|+|y|\le C\sqrt h$. Use any orthonormal symplectic coordinates at the interface, absorbing a unitary rotation in $S_j$. Let $P_3$ be a real homogeneous cubic in position, and $\chi$ a smooth compactly supported function equal to one near zero. Set
+\[
+ I(\epsilon)=\int_{\R^2}e^{\ii\epsilon\chi(v)P_3(v)/h}
+                     \psi_-(v)\overline{\psi_+(v)}\,\dd v .
+\]
+For example, the positions may be $(q,s)$ with $P_3=q^2s$.
+
+\begin{proposition}\label{prop:cubic}
+Uniformly in the interface and the frames with bound $L$, for $n\le K\log(1/h)$ and fixed $K>0$,
+\begin{equation}\label{eq:cubic}
+ \frac{|I^{(a)}(0)|}{|I(0)|}
+ \le C_a h^{a/2}(1+n)^{3a}+O_K(h^\infty),\qquad a=1,2 .
+\end{equation}
+If $x=y=0$ and $\chi$ is even, then $I'(0)=0$.
+\end{proposition}
+
+\begin{proof}
+In the complexification of standard real phase space put
+\[
+ \Lambda^\pm=\{(v,\pm\ii v):v\in\C^2\},\qquad
+ \sg(w)=(2\ii)^{-1}\omega_{\rm std}(\bar w,w),
+ \qquad \omega_{\rm std}=\sum_i\dd q_i\wedge\dd p_i .
+\]
+Then $\sg=\pm|\cdot|^2/2$ on $\Lambda^\pm$, and real symplectic maps preserve $\sg$. A transported positive plane is a graph over complex position because vertical vectors are null. Isotropy gives a symmetric graph matrix and positivity gives positive imaginary part. Write $Z_\pm$ for the matrices of $L_\pm\Lambda^+$, and set
+\[
+             D_*=-\ii(Z_- -\bar Z_+),\qquad \Re D_*>0 .
+\]
+These are the Gaussian phase matrices. Indeed the vacuum equations $(-\ii h\partial_v-\ii v)g_{0,h}=0$ transform under metaplectic conjugation to $(-\ii h\partial_v-Z_\pm v)\psi=0$ for the centered images. Translation shifts the planes by the propagated real centers.
+
+\smallskip
+\noindent\emph{The inverse Hessian.}
+For $a\in L_-\Lambda^+$, $b\in L_+\Lambda^-$ put
+$s=|a|+|b|$, $t=|L_-^{-1}a|+|L_+^{-1}b|$ and $r=|a-b|$. The opposite signs and the Hermitian form norm $1/2$ imply
+\[
+ t^2\le4(\sg(a)-\sg(b))\le2rs .
+\]
+In the $S_j$ frame the stable component of $a$ is bounded by $L\lambda^{-j}|L_-^{-1}a|$, and the unstable component of $b$ by $L\lambda^{-(n-j)}|L_+^{-1}b|$. Each center component is bounded by $L(1+n)$ times the respective preimage norm. Bound the missing unstable and stable components by comparison with the other vector, at cost $Lr$ each. Returning to the original frame gives
+\[
+ s\le L^2((n+3)t+2r)\le s/2+\big(L^4(n+3)^2+2L^2\big)r .
+\]
+Take $a=(v,Z_-v)$ and $b=(v,\bar Z_+v)$. Then $s\ge2|v|$ and $r=|D_*v|$, hence
+\begin{equation}\label{eq:hess}
+              \op{D_*^{-1}}\le 2L^2+L^4(n+3)^2 .
+\end{equation}
+This controls the inverse even when a real position minor vanishes.
+
+\smallskip
+\noindent\emph{The displaced critical point.}
+The affine planes $L_-(x+\Lambda^+)$ and $L_+(y+\Lambda^-)$ meet in a unique point $w$ since their directions are complementary by sign. With $u_\pm=L_\pm^{-1}w$, orthogonal projection onto $\Lambda^\pm$ gives
+\[
+ \tfrac12|u_-|^2-|\operatorname{pr}_-x|^2=\sg(w)
+       =-\tfrac12|u_+|^2+|\operatorname{pr}_+y|^2 .
+\]
+Thus $|u_-|^2+|u_+|^2\le2(|x|^2+|y|^2)$. Take the stable and center components of $S_j^{-1}w$ from the left and the unstable component from the right. For the position $m$ of $w$ this gives
+\begin{equation}\label{eq:mean}
+ |m|^2\le|w|^2\le2L^4(1+n)^2(|x|^2+|y|^2).
+\end{equation}
+
+\smallskip
+\noindent\emph{Moments and the cutoff.}
+Let $g=\psi_-\overline{\psi_+}$. Equality of the two affine momenta at $m$ gives
+$\nabla g=-h^{-1}D_*(v-m)g$. By \eqref{eq:coh} and \eqref{eq:frame},
+$|I(0)|\asymp_{L,C}\lambda^{-n/2}(1+n)^{-1/2}$. For polynomials define $\mathcal L(P)=\int Pg\,\dd v/I(0)$. Integration by parts gives
+\[
+ \mathcal L((v_i-m_i)P)=h\sum_k(D_*^{-1})_{ik}\mathcal L(\partial_k P).
+\]
+The boundary terms vanish since $\Re D_*>0$ at fixed matrices. Starting from $\mathcal L(1)=1$, the recursion with \eqref{eq:hess}--\eqref{eq:mean} bounds every fixed homogeneous moment of degree $b$ by $O_b(h^{b/2}(1+n)^b)$. Taking degrees $3a$ and dividing by $h^a$ gives \eqref{eq:cubic} without the cutoff. For centered packets and even cutoff the odd integrand integrates to zero.
+
+For the error let $P=(\chi^a-1)P_3^a$, supported where $|v|\ge\rho>0$. At fixed $K$, \eqref{eq:mean} gives $|m|\le\rho/2$ for small $h$. On this support the complex vector field
+\[
+          b(v)=\frac{D_*^{-1}v}{|v|^2-v^t m}
+\]
+satisfies $b\cdot\nabla g=-g/h$ by symmetry, with bilinear dot product. Its derivatives satisfy
+$|\partial^\beta b|\le C_{\beta,\rho}(1+n)^2|v|^{-1-|\beta|}$ by the denominator bound $|v|^2/2$. Extend it smoothly inside the ball without changing it on the support. Iterating $P\mapsto h\operatorname{div}(bP)$ a total of $J$ times bounds the resulting amplitude by
+\[
+             C_Jh^J(1+n)^{2J}(1+|v|)^{3a-2J}.
+\]
+For $2J\ge3a$, Cauchy--Schwarz gives $\int|g|\le1$, hence the relative error after division by $h^a|I(0)|$ is at most
+\[
+ C_Jh^{J-a}(1+n)^{2J+1/2}\lambda^{n/2}.
+\]
+For any desired power $h^R$ choose $J>R+a+K\log(\lambda)/2+1$ as well. This proves rapid decay at every fixed logarithmic budget without requiring narrow absolute tails in position.
+\end{proof}
+
+\section{Finite checks and the complex phase}\label{sec:checks}
+
+In output--input order let $\Omega$ be the matrix of $\omega_{\rm std}\oplus(-\omega_{\rm std})$, let $P_\Gamma$ project orthogonally onto the graph of $B$, and put $P_\perp=I-P_\Gamma$. Thus $P_\Gamma=W(W^tW)^{-1}W^t$ with $W=\binom B I$. For $z=(y,x)$ the conjugate coherent kernel, divided by its value at zero, is
+\begin{equation}\label{eq:complex}
+ \exp\left(-z^t\mathcal D(B)z/(2h)\right),\qquad
+ \mathcal D(B)=P_\perp-\ii\sym(P_\Gamma^t\Omega P_\perp),
+\end{equation}
+where $\sym(C)=(C+C^t)/2$. To see this, Weyl translation by a graph vector $u=(Bw,w)$ multiplies the conjugate kernel at $z$ by $\exp(\ii u^t\Omega z/(2h))$. In particular the kernel is constant on the graph. Multiplying the normalized conjugate kernel by $e^{|z|^2/(4h)}$ gives a holomorphic function for the product complex structure $(J,-J)$, directly from the translated vacuum formula. On a complex line through a real graph vector $u$ this function equals $\exp(\zeta^2|u|^2/(4h))$ by its values at real $\zeta$. Taking $\zeta=\ii$ gives the normalized kernel $e^{-|u|^2/(2h)}$ in the corresponding normal direction. Translation by the tangent part now gives \eqref{eq:complex}.
+
+For successive maps $A_1,B_1$ put $E=\mathcal D(A_1)$ and $G=\mathcal D(B_1)$ with blocks numbered $0,1$. The internal precision $T=G_{11}+E_{00}$ has positive real part since no nonzero internal variation with endpoints fixed is tangent to both graphs. With $V=\binom{G_{01}}{E_{10}}$, Gaussian integration gives
+\begin{align*}
+ \mathcal D(B_1A_1)&=\diag(G_{00},E_{11})-VT^{-1}V^t,\\
+ a(A_1)^4 a(B_1)^4&=a(B_1A_1)^4|\det T|^2 .
+\end{align*}
+Fourth powers permit exact rational comparisons.
+
+The script checks finite examples of these identities, the absolute kernels, cubic moments, torus geometry and derivatives, both endpoint changes (including two unequal unstable rates), interpolation and entropy. Its rational and Gaussian rational tests do not prove uniform estimates, bundle existence or entropy limits.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{AN}
+N. Anantharaman and S. Nonnenmacher,
+\doi{10.5802/aif.2340}{Half-delocalization of eigenfunctions for the Laplacian on an Anosov manifold},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{57} (2007), no.~7, 2465--2523.
+
+\bibitem{Cha}
+L. Charles,
+\doi{10.1016/j.geomphys.2010.07.002}{A Lefschetz fixed point formula for symplectomorphisms},
+\emph{J. Geom. Phys.} \textbf{60} (2010), no.~12, 1890--1902.
+
+\bibitem{CP}
+L. Charles and L. Polterovich,
+\doi{10.1090/spmj/1488}{Sharp correspondence principle and quantum measurements},
+\emph{St. Petersburg Math. J.} \textbf{29} (2018), no.~1, 177--207.
+
+\bibitem{Del}
+A. Deleporte,
+\doi{10.4171/DM/778}{Fractional exponential decay in the forbidden region for Toeplitz operators},
+\emph{Doc. Math.} \textbf{25} (2020), 1315--1351.
+
+\bibitem{FD}
+V. Ferrari-Dominguez, Half-delocalization for semiclassical measures of split higher-dimensional quantum cat maps, preprint (2026),
+\href{https://arxiv.org/abs/2610.28026}{arXiv:2610.28026}.
+
+\bibitem{FDpar}
+V. Ferrari-Dominguez, Semiclassical measures for quantized elliptic and parabolic symplectic linear maps of the multidimensional torus, preprint (2026),
+\href{https://arxiv.org/abs/2610.26382}{arXiv:2610.26382}.
+
+\bibitem{Fol}
+G. B. Folland,
+\doi{10.1515/9781400882427}{\emph{Harmonic Analysis in Phase Space}},
+Annals of Mathematics Studies \textbf{122}, Princeton University Press, Princeton, NJ, 1989.
+
+\bibitem{MM}
+X. Ma and G. Marinescu,
+\doi{10.1007/978-3-7643-8115-8}{\emph{Holomorphic Morse Inequalities and Bergman Kernels}},
+Progress in Mathematics \textbf{254}, Birkh\"auser, Basel, 2007.
+
+\bibitem{Non}
+S. Nonnenmacher,
+\doi{10.1090/crmp/052/01}{Notes on the minicourse \textquotedblleft Entropy of chaotic eigenstates\textquotedblright},
+in \emph{Spectrum and Dynamics}, CRM Proceedings and Lecture Notes \textbf{52},
+American Mathematical Society, Providence, RI, 2010, 1--41.
+
+\bibitem{Fail}
+Q. Peng and P. Wu,
+Failure of the half-Pesin entropy bound for quantum limits of partially hyperbolic geodesic flows, preprint (2026),
+\doi{10.5281/zenodo.25724629}{doi:10.5281/zenodo.25724629}.
+
+\bibitem{Ano}
+Q. Peng and P. Wu,
+The half-Ruelle entropy bound on closed Anosov manifolds, preprint (2026),
+\doi{10.5281/zenodo.25690664}{doi:10.5281/zenodo.25690664}.
+
+\bibitem{Riv}
+G. Rivi\`ere,
+\doi{10.1093/imrn/rnq155}{Entropy of semiclassical measures for symplectic linear maps of the multidimensional torus},
+\emph{Int. Math. Res. Not. IMRN} \textbf{2011}, no.~11, 2396--2443.
+
+\bibitem{Ru}
+D. Ruelle,
+\doi{10.1007/BF02584795}{An inequality for the entropy of differentiable maps},
+\emph{Bol. Soc. Brasil. Mat.} \textbf{9} (1978), no.~1, 83--87.
+
+\bibitem{Ose}
+M. Viana, \doi{10.1017/CBO9781139976602.005}{Multiplicative ergodic theorem},
+in \emph{Lectures on Lyapunov Exponents}, Cambridge Studies in Advanced Mathematics \textbf{145}, Cambridge University Press, Cambridge, 2014, 38--66.
+
+\bibitem{Cat}
+P. Wu and Q. Peng,
+Half-entropy bound for higher-dimensional quantum cat maps without rational splitting, preprint (2026),
+\doi{10.5281/zenodo.25706274}{doi:10.5281/zenodo.25706274}.
+
+\bibitem{Zel}
+S. Zelditch, \doi{10.5802/aif.1568}{Index and dynamics of quantized contact transformations},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{47} (1997), no.~1, 305--363.
+\end{thebibliography}
+\end{document}
