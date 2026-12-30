@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Please cite the preprint when using the manuscript or the accompanying verification examples."
-type: dataset
+type: software
 title: "Half entropy for partially hyperbolic quantum maps with neutral center"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/half-entropy-partially-hyperbolic-quantum-maps-neutral-center"
 authors:

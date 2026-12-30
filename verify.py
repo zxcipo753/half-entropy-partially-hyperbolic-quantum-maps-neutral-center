@@ -655,6 +655,130 @@ def entropy_checks():
         test("conditional entropy comparison", ey <= e(joint) <= rhs)
 
 
+
+def dominated_checks():
+    # Orthogonal model in (u, stable, central q, central p) order.
+    # The central rate varies from edge to edge; each edge is dominated.
+    edges = []
+    scales = [F(1)]
+    for b in (3, 8, 15, 24):
+        u = 64*(1+b)
+        m = diag(mat([u,0],[0,F(1,u)]),mat([b,0],[0,F(1,b)]))
+        edges.append(m)
+        scales.append(scales[-1]*8*(1+b))  # sqrt((1+b)u)
+        test("segment domination", F(1+b,u)==F(1,64))
+        for step in (m,inv(m)):
+            # Project onto slow and contracting rows, in either orientation.
+            rows = step[1:] if step is m else step[:1]+step[2:]
+            ell = plus(eye(3),mul(rows,tr(rows)))
+            test("ellipsoid determinant", det(ell) <= 8*b*b)
+            test("ellipsoid and amplitude", det(ell)**2*vol4(step) <= 1024*F(b*b,u*u))
+    for seq, weights in ((edges,scales),([inv(x) for x in reversed(edges)],
+                                         [scales[-1]/x for x in reversed(scales)])):
+        for j,step in enumerate(seq):
+            t = weights[j+1]/weights[j]
+            strong = max(step[0][0],step[1][1])
+            weak = max(step[2][2],step[3][3])
+            test("variable edge weights", t/strong == F(1,8) and weak/t < F(1,8))
+    # The absolute ratio for four cancelling runs, adjoining an identity plane.
+    for length in (1,2,5,13):
+        b = 2**length
+        d = diag(mat([b,0],[0,F(1,b)]),Id)
+        test("four cancelling runs", ratio4([d,inv(d)]*2) == (2*(b+F(1,b)))**4)
+
+
+def mixture_checks():
+    # The second coordinate below is the momentum in the base.
+    orbit = (column(F(1,2),0), column(0,F(1,2)), column(F(1,2),F(1,2)))
+    for i,x in enumerate(orbit):
+        diff = minus(mul(A,x),orbit[(i+1)%3])
+        test("three-cycle modulo the lattice", all(v[0].denominator==1 for v in diff))
+    for s in (F(1,1000),F(1,8),F(6,25)):
+        h = 2*eps*s
+        m = mul(A,mat([1,0],[h,1]))
+        fast = power(m,3)
+        slow = mul(A,A,m)
+        tf = fast[0][0]+fast[1][1]
+        ts = slow[0][0]+slow[1][1]
+        test("three-step derivative traces", tf==18+24*h+9*h*h+h**3 and
+             ts==18+8*h and tf>ts>2)
+    # lambda > 5/2; substitute that lower bound in both geometric series.
+    estimate = (F(4,3)+F(2,5))/(1-F(4,3)*F(2,5))
+    test("weighted Green contraction", estimate==F(26,7)<4 and estimate*F(3,200)<1)
+
+
+    # A sampled C^1 window g(x)=x(1-x), with the two zero end values.
+    for length in (2, 4, 10, 18, 32):
+        size = length + 1
+        vals = [i*(size-i) for i in range(size+1)]
+        norm2 = sum(x*x for x in vals)
+        energy = sum((b-a)**2 for a,b in zip(vals, vals[1:]))
+        test("sampled Dirichlet quotient", F(energy, norm2) == F(10, size*size+1))
+    for prob in (F(1,8), F(1,3), F(1,2), F(7,8)):
+        fast, slow = F(5,3), F(4,3)
+        avg = prob*fast + (1-prob)*slow
+        test("weighted positive part", prob*max(fast-avg,0) + (1-prob)*max(slow-avg,0)
+             == prob*(1-prob)*(fast-slow))
+    # Range length below four, at most six nearby integers per pair,
+    # each excluding parameter length at most 4/n^4 for a long lag.
+    for n in (50, 64, 120):
+        test("long-lag excluded length", F(n*(2*n-1)*6*4, n**4) < F(1,n))
+
+
+def window_checks():
+    x,y = 0,1
+    for j in range(1,37):
+        x,y = y,3*y-x
+        if j % 3:
+            continue
+        period = power(A,2*j)
+        test("period congruence", x>0 and x%4==0 and
+             all(v%x==0 for row in minus(period,Id) for v in row))
+        test("short period recurrence", minus(power(A,j),power(A,-j)) ==
+             times(x,minus(A,inv(A))))
+        for r in (0,1,2,5):
+            # Complete visits to a j-slot interval in a 2j-periodic cycle.
+            n = (2*r+1)*j
+            count = sum(i%(2*j)<j for i in range(n))
+            test("window equality fractions", count==(r+1)*j and
+                 1-F(count,n)==(1-F(j,n))/2)
+    for length in (1,2,5,8):
+        values = [F((-1)**i*(i+2),length+1) for i in range(length)]
+        # Endpoint differences of the zero-extended coefficient sequence.
+        extended = [F(0)]+values+[F(0)]
+        norm = sum(x*x for x in values)
+        energy = sum((x-y)**2 for x,y in zip(extended,extended[1:]))
+        test("path energy", energy==2*norm-2*sum(x*y for x,y in zip(values,values[1:])))
+        for cut in range(length):
+            left = sum((x-y)**2 for x,y in zip(values[:cut],values[1:cut+1]))
+            right = sum((x-y)**2 for x,y in zip(values[cut:],values[cut+1:]))
+            test("split path energy", (values[0]-values[cut])**2 +
+                 (values[-1]-values[cut])**2 <= (length-1)*(left+right))
+
+
+def shear_checks():
+    # Identity frames, equal times on both sides, equal displacement.
+    for j in (0,1,2,9,50):
+        left = graph(power(D0,j))
+        right = conj(graph(power(D0,-j)))
+        cov = inv(times(-I,minus(left,right)))[1][1]
+        test("midpoint covariance", cov==Z(F(1,2),F(j,2)))
+        c = F(1,3)
+        for a in (1,2,3):
+            n = 3*a
+            m = column(c)
+            z = mat([cov])
+            # Compare the general Wick recursion with unordered pair counts.
+            # Use the recurrence for the number of ways of adding a pair.
+            val, count = Z(0),1
+            factor = Z(1)
+            for k in range(n//2+1):
+                val += count*c**(n-2*k)*factor
+                count = count*(n-2*k)*(n-2*k-1)//(2*(k+1))
+                factor *= cov
+            test("higher shear moments", moment(m,z,(0,)*n)==val)
+
+
 def main():
     gaussian_checks()
     absolute_checks()
@@ -665,6 +789,10 @@ def main():
     multirate_checks()
     strip_checks()
     entropy_checks()
+    dominated_checks()
+    mixture_checks()
+    window_checks()
+    shear_checks()
     for name,n in checks.items():
         print(f"  {n:4d}  {name}")
     print(f"PASS: {sum(checks.values())} exact checks in {len(checks)} groups.")
